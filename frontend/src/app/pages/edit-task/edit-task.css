@@ -1,0 +1,54 @@
+
+/* Main page layout */
+.page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+/* Page heading */
+.page h1 {
+    text-align: center;
+    color: #6956AD;
+    margin-bottom: 12px;
+}
+
+/* Page description */
+.page > p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* Task form layout */
+.task-form {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Display due date and priority side by side */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-row input,
+.form-row select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .page {
+        padding: 30px 15px;
+    }
+}

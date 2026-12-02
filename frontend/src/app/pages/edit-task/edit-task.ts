@@ -1,9 +1,15 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-edit-task',
-  styleUrl: './edit-task.css',
+  imports: [RouterLink],
   templateUrl: './edit-task.html',
+  styleUrl: './edit-task.css',
 })
-export class EditTask {}
+export class EditTask {
+
+  // Existing task information will be loaded
+  // from the backend API during integration.
+
+}
