@@ -1,36 +1,33 @@
 <main class="auth-page">
 
-    <h1>Welcome Back</h1>
-    <p>Log in to manage your academic tasks.</p>
+    <section class="auth-card">
 
-    <!-- Login form -->
-    <form>
-        <label for="email">Email Address</label>
-        <input
-            type="email"
-            id="email"
-            name="email"
-            [(ngModel)]="email"
-            placeholder="Enter your email"
-            required
-        >
+        <h1>Welcome Back</h1>
+        <p>Log in to manage your tasks and stay organized.</p>
 
-        <label for="password">Password</label>
-        <input
-            type="password"
-            id="password"
-            name="password"
-            [(ngModel)]="password"
-            placeholder="Enter your password"
-            required
-        >
+        <!-- User login form -->
+        <form class="auth-form">
 
-        <button type="submit" disabled>Login</button>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email" required>
 
-        <p class="auth-switch">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit" class="btn">
+                Login
+            </button>
+
+        </form>
+
+        <!-- Link for new users -->
+        <p class="auth-link">
             Don't have an account?
-            <a routerLink="/register">Register</a>
+            <a routerLink="/register">Create an account</a>
         </p>
-    </form>
+
+    </section>
 
 </main>

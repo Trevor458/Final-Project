@@ -1,0 +1,86 @@
+/* Authentication page layout */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    padding: 50px 20px;
+}
+
+/* Login card */
+.auth-card {
+    background-color: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    border: 1px solid #e8e3f2;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(105, 86, 173, 0.08);
+    box-sizing: border-box;
+}
+
+.auth-card h1 {
+    color: #6956AD;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.auth-card p {
+    text-align: center;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Login form fields */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 30px;
+}
+
+.auth-form label {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.auth-form input {
+    padding: 14px;
+    border: 1px solid #d5d0df;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+.auth-form input:focus {
+    outline: 2px solid #6956AD;
+}
+
+/* Login button */
+.auth-form button {
+    width: 100%;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+/* Registration link */
+.auth-link {
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.auth-link a {
+    color: #6956AD;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile layout */
+@media (max-width: 500px) {
+    .auth-card {
+        padding: 25px;
+    }
+}

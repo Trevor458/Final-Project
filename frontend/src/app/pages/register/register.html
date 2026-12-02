@@ -1,56 +1,47 @@
 <main class="auth-page">
 
-    <h1>Create an Account</h1>
-    <p>Start organizing your academic life with StudyFlow.</p>
+    <section class="auth-card">
 
-    <!-- Registration form -->
-    <form>
-        <label for="name">Full Name</label>
-        <input
-            type="text"
-            id="name"
-            name="name"
-            [(ngModel)]="name"
-            placeholder="Enter your full name"
-            required
-        >
+        <h1>Create an Account</h1>
+        <p>Start organizing your academic life with StudyFlow.</p>
 
-        <label for="email">Email Address</label>
-        <input
-            type="email"
-            id="email"
-            name="email"
-            [(ngModel)]="email"
-            placeholder="Enter your email"
-            required
-        >
+        <!-- User registration form -->
+        <form class="auth-form">
 
-        <label for="password">Password</label>
-        <input
-            type="password"
-            id="password"
-            name="password"
-            [(ngModel)]="password"
-            placeholder="Create a password"
-            required
-        >
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Enter your full name"
+                   autocomplete="name" required>
 
-        <label for="confirmPassword">Confirm Password</label>
-        <input
-            type="password"
-            id="confirmPassword"
-            name="confirmPassword"
-            [(ngModel)]="confirmPassword"
-            placeholder="Confirm your password"
-            required
-        >
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email"
+                   autocomplete="email" required>
 
-        <button type="submit" disabled>Register</button>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password"
+                   placeholder="Create a password"
+                   autocomplete="new-password"
+                   minlength="8" required>
 
-        <p class="auth-switch">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword"
+                   name="confirmPassword"
+                   placeholder="Confirm your password"
+                   autocomplete="new-password" required>
+
+            <button type="submit" class="btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <!-- Link for existing users -->
+        <p class="auth-link">
             Already have an account?
             <a routerLink="/login">Login</a>
         </p>
-    </form>
+
+    </section>
 
 </main>

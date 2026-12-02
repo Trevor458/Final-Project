@@ -1,17 +1,15 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-register',
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink],
   templateUrl: './register.html',
-  styleUrl: './register.css'
+  styleUrl: './register.css',
 })
 export class Register {
-  // Store the registration details
-  name = '';
-  email = '';
-  password = '';
-  confirmPassword = '';
+
+  // Registration and password validation will
+  // be connected during backend integration.
+
 }
