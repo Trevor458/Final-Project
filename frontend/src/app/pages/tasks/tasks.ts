@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-tasks',
-  styleUrl: './tasks.css',
+  imports: [],
   templateUrl: './tasks.html',
+  styleUrl: './tasks.css',
 })
-export class Tasks {}
+export class Tasks {
+  // Retrieve tasks from the backend API.
+}

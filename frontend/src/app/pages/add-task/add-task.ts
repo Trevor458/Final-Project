@@ -1,9 +1,12 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-add-task',
-  styleUrl: './add-task.css',
+  imports: [RouterLink],
   templateUrl: './add-task.html',
+  styleUrl: './add-task.css',
 })
-export class AddTask {}
+export class AddTask {
+  // Backend API integration will be added later.
+}

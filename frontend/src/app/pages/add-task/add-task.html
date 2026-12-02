@@ -1,1 +1,45 @@
-<p>add-task works!</p>
+
+<main class="page">
+    <h1>Add a Task</h1>
+    <p>Organize your schoolwork and stay on top of deadlines.</p>
+
+    <!-- Form for adding a new academic task -->
+    <form class="task-form">
+
+        <label for="title">Task title *</label>
+        <input type="text" id="title" name="title"
+               maxlength="100" placeholder="e.g. Essay draft" required>
+
+        <label for="course">Course</label>
+        <input type="text" id="course" name="course"
+               maxlength="50" placeholder="e.g. INFR3120">
+
+        <label for="description">Notes</label>
+        <textarea id="description" name="description"
+                  rows="4" maxlength="500"
+                  placeholder="Enter task details"></textarea>
+
+        <div class="form-row">
+            <div>
+                <label for="dueDate">Due date *</label>
+                <input type="date" id="dueDate"
+                       name="dueDate" required>
+            </div>
+
+            <div>
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Add Task</button>
+            <a routerLink="/tasks" class="secondary-btn">Cancel</a>
+        </div>
+
+    </form>
+</main>
