@@ -5,10 +5,12 @@
         <span>StudyFlow</span>
     </a>
 
-    <!-- Links to other pages -->
+    <!-- Logged out: only Login. Logged in: only Logout. -->
     <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/tasks">My Tasks</a>
-        <a href="/add">Add Task</a>
+        <% if (user) { %>
+            <a href="/logout">Logout</a>
+        <% } else { %>
+            <a href="/login">Login</a>
+        <% } %>
     </div>
 </nav>
