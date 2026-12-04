@@ -6,7 +6,7 @@
         <p>No tasks yet. <a href="/add">Add your first one.</a></p>
       <% } else { %>
       <table class="task-table">
-        <thead><tr><th>Task</th><th>Course</th><th>Priority</th><th>Due</th><th>Status</th></tr></thead>
+        <thead><tr><th>Task</th><th>Course</th><th>Priority</th><th>Due</th><th>Status</th><th>Actions</th></tr></thead>
         <tbody>
           <% upcoming.forEach(function (t) { %>
           <tr>
@@ -15,6 +15,40 @@
             <td><%= t.priority %></td>
             <td><%= t.dueDisplay %></td>
             <td class="due-<%= t.status %>"><%= t.statusLabel %></td>
+            <td>
+              <form action="/tasks/<%= t._id %>/complete" method="POST" style="display:inline">
+                <button type="submit">Done</button>
+              </form>
+              <a href="/tasks/<%= t._id %>/edit">Edit</a>
+              <form action="/tasks/<%= t._id %>/delete" method="POST" style="display:inline"
+                    onsubmit="return confirm('Delete this task?')">
+                <button type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% } %>
+
+      <% if (completed.length) { %>
+      <h2>Completed</h2>
+      <table class="task-table">
+        <thead><tr><th>Task</th><th>Course</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% completed.forEach(function (t) { %>
+          <tr>
+            <td><%= t.title %></td>
+            <td><%= t.course %></td>
+            <td>
+              <form action="/tasks/<%= t._id %>/complete" method="POST" style="display:inline">
+                <button type="submit">Undo</button>
+              </form>
+              <form action="/tasks/<%= t._id %>/delete" method="POST" style="display:inline"
+                    onsubmit="return confirm('Delete this task?')">
+                <button type="submit">Delete</button>
+              </form>
+            </td>
           </tr>
           <% }) %>
         </tbody>

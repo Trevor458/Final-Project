@@ -1,0 +1,53 @@
+<%- include('partials/head') %>
+
+<main class="page">
+    <h1>Edit Task</h1>
+
+    <!-- Error messages from the server (only shown when something is wrong) -->
+    <% if (errors.length) { %>
+    <div class="alert" role="alert">
+        <strong>Please fix the following:</strong>
+        <ul>
+            <% errors.forEach(function (e) { %><li><%= e %></li><% }) %>
+        </ul>
+    </div>
+    <% } %>
+
+    <form method="POST" action="/tasks/<%= taskId %>/update" class="task-form">
+        <label for="title">Task title *</label>
+        <input type="text" id="title" name="title" maxlength="100" required
+               value="<%= values.title || '' %>" placeholder="e.g. Essay draft">
+
+        <label for="course">Course</label>
+        <input type="text" id="course" name="course" maxlength="50"
+               value="<%= values.course || '' %>" placeholder="e.g. INFR3120">
+
+        <label for="description">Notes</label>
+        <textarea id="description" name="description" rows="4" maxlength="500"><%= values.description || '' %></textarea>
+
+        <div class="form-row">
+            <div>
+                <label for="dueDate">Due date *</label>
+                <input type="date" id="dueDate" name="dueDate" required
+                       value="<%= values.dueDate || '' %>">
+            </div>
+            <div>
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority">
+                    <% ['low', 'medium', 'high'].forEach(function (p) { %>
+                    <option value="<%= p %>" <%= values.priority === p ? 'selected' : '' %>>
+                        <%= p.charAt(0).toUpperCase() + p.slice(1) %>
+                    </option>
+                    <% }) %>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Save Changes</button>
+            <a href="/tasks" class="secondary-btn">Cancel</a>
+        </div>
+    </form>
+</main>
+
+<%- include('partials/footer') %>
