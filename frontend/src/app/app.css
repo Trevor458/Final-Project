@@ -19,3 +19,26 @@
 footer {
     margin-top: auto;
 }
+
+/* Logout navigation button */
+.logout-btn {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.logout-btn:hover {
+    background-color: #ede9fe;
+    color: #6d28d9;
+}
+
+.logout-error {
+    color: #b91c1c;
+    text-align: center;
+    font-size: 14px;
+}
