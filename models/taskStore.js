@@ -1,33 +1,14 @@
-// Saves tasks to a JSON file so they survive server restarts.
-const fs = require("fs");
-const path = require("path");
-const crypto = require("crypto");
+// Task data access using MongoDB
+var Task = require('./Task');
 
-const DATA_FILE = process.env.TASKS_FILE || path.join(__dirname, "..", "data", "tasks.json");
-const PRIORITIES = ["low", "medium", "high"];
 
-// Read every task. A missing file just means "no tasks yet".
-function readAll() {
-  try {
-    return JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
-  } catch (err) {
-    if (err.code === "ENOENT") return [];
-    throw err;
-  }
-}
+var PRIORITIES = ["low", "medium", "high"];
 
-// Write to a temp file, then rename, so a crash can't corrupt the data.
-function writeAll(tasks) {
-  fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
-  const tmp = DATA_FILE + ".tmp";
-  fs.writeFileSync(tmp, JSON.stringify(tasks, null, 2));
-  fs.renameSync(tmp, DATA_FILE);
-}
 
 // Clean up the raw form input and collect any error messages.
 function validate(input = {}) {
-  const errors = [];
-  const values = {
+  var errors = [];
+  var values = {
     title: String(input.title || "").trim(),
     course: String(input.course || "").trim(),
     description: String(input.description || "").trim(),
@@ -48,23 +29,33 @@ function validate(input = {}) {
   return { values, errors };
 }
 
-function getAll() {
-  return readAll();
+// Every query includes the user id, so people can only touch their own tasks.
+async function getAll(userId) {
+  return Task.find({ user: userId }).lean();
 }
 
-// Add a new task (already validated) and save it.
-function create(values) {
-  const tasks = readAll();
-  const task = {
-    id: crypto.randomUUID(),
-    ...values,
-    completed: false,
-    createdAt: new Date().toISOString(),
-    completedAt: null,
-  };
-  tasks.push(task);
-  writeAll(tasks);
-  return task;
+async function getById(id, userId) {
+  return Task.findOne({ _id: id, user: userId }).lean();
 }
 
-module.exports = { validate, getAll, create };
+async function create(values, userId) {
+  return Task.create({ ...values, user: userId });
+}
+
+async function update(id, userId, values) {
+  return Task.findOneAndUpdate({ _id: id, user: userId }, values, { runValidators: true });
+}
+
+async function toggleComplete(id, userId) {
+  var task = await Task.findOne({ _id: id, user: userId });
+  if (!task) return null;
+  task.completed = !task.completed;
+  task.completedAt = task.completed ? new Date() : null;
+  return task.save();
+}
+
+async function remove(id, userId) {
+  return Task.findOneAndDelete({ _id: id, user: userId });
+}
+
+module.exports = { validate, getAll, getById, create, update, toggleComplete, remove };

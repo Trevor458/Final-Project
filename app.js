@@ -1,15 +1,15 @@
 // Load the secrets from the .env file
 require("dotenv").config();
 
-const express = require("express");
-const path = require("path");
-const mongoose = require("mongoose");
-const session = require("express-session");
-const connectMongo = require("connect-mongo");
-const MongoStore = connectMongo.MongoStore || connectMongo.default || connectMongo;
-const { setUser } = require("./middleware/auth");
+var express = require("express");
+var path = require("path");
+var mongoose = require("mongoose");
+var session = require("express-session");
+var connectMongo = require("connect-mongo");
+var MongoStore = connectMongo.MongoStore || connectMongo.default || connectMongo;
+var { setUser } = require("./middleware/auth");
 
-const app = express();
+var app = express();
 
 // Set up EJS
 app.set("views", path.join(__dirname, "views"));
@@ -42,9 +42,9 @@ app.use(
 app.use(setUser);
 
 // Import the Express Generator routes
-const indexRouter = require("./routes/index");
-const usersRouter = require("./routes/users");
-const authRouter = require("./routes/auth");
+var indexRouter = require("./routes/index");
+var usersRouter = require("./routes/users");
+var authRouter = require("./routes/auth");
 
 // Connect the routes
 app.use("/", indexRouter);
