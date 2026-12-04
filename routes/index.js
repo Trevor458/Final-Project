@@ -1,3 +1,4 @@
+var { ensureAuth } = require("../middleware/auth");
 var store = require("../models/taskStore");
 var { decorate, SORTS } = require("../utils/taskHelpers");
 var { decorate, todayISO, SORTS } = require("../utils/taskHelpers");
@@ -21,7 +22,7 @@ router.get('/tasks', function(req, res, next) {
 });
 
 /* GET /add - show the empty form */
-router.get("/add", function (req, res) {
+router.get("/add", ensureAuth, function (req, res) {
   res.render("add", {
     title: "Add Task - StudyFlow",
     values: { priority: "medium" },
@@ -31,7 +32,7 @@ router.get("/add", function (req, res) {
 });
 
 /* POST /create - validate, save, then go to the task list */
-router.post("/create", function (req, res) {
+router.post("/create", ensureAuth, function (req, res) {
   const { values, errors } = store.validate(req.body);
   if (errors.length) {
     // Show the form again with the user's input and the problems found
