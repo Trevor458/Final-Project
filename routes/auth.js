@@ -1,7 +1,7 @@
-const express = require("express");
-const bcrypt = require("bcryptjs");
-const User = require("../models/User");
-const router = express.Router();
+var express = require("express");
+var bcrypt = require("bcryptjs");
+var User = require("../models/User");
+var router = express.Router();
 
 // Show the register form
 router.get("/register", (req, res) => {
@@ -11,9 +11,9 @@ router.get("/register", (req, res) => {
 // Check the form, hash the password, save the new user, then go to login
 router.post("/register", async (req, res) => {
   try {
-    const name = String(req.body.name || "").trim();
-    const email = String(req.body.email || "").trim().toLowerCase();
-    const password = String(req.body.password || "");
+    var name = String(req.body.name || "").trim();
+    var email = String(req.body.email || "").trim().toLowerCase();
+    var password = String(req.body.password || "");
 
     if (!name || !email || password.length < 6) {
       return res.status(400).render("register", {
@@ -28,7 +28,7 @@ router.post("/register", async (req, res) => {
       });
     }
 
-    const hashed = await bcrypt.hash(password, 10);
+    var hashed = await bcrypt.hash(password, 10);
     await User.create({ name, email, password: hashed });
     res.redirect("/login");
   } catch (err) {
@@ -47,9 +47,9 @@ router.get("/login", (req, res) => {
 // Compare the password to the saved hash; if it matches, remember the user in the session
 router.post("/login", async (req, res) => {
   try {
-    const email = String(req.body.email || "").trim().toLowerCase();
-    const user = await User.findOne({ email });
-    const ok = user && (await bcrypt.compare(String(req.body.password || ""), user.password));
+    var email = String(req.body.email || "").trim().toLowerCase();
+    var user = await User.findOne({ email });
+    var ok = user && (await bcrypt.compare(String(req.body.password || ""), user.password));
 
     if (!ok) {
       return res.status(401).render("login", {
