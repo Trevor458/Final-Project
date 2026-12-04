@@ -52,3 +52,18 @@
         padding: 30px 15px;
     }
 }
+
+/* Form validation messages */
+.error-message {
+    color: #b91c1c;
+    background: #fef2f2;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* Prevent repeated submissions while saving */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
