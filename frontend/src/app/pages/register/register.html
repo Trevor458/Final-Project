@@ -1,42 +1,65 @@
+
 <main class="auth-page">
 
     <section class="auth-card">
 
         <h1>Create an Account</h1>
-        <p>Start organizing your academic life with StudyFlow.</p>
+        <p>Get organized and stay on top of your tasks.</p>
 
-        <!-- User registration form -->
-        <form class="auth-form">
+        <!-- Display registration errors -->
+        @if (errorMessage) {
+            <p class="error-message" role="alert">
+                {{ errorMessage }}
+            </p>
+        }
+
+        <form class="auth-form" (ngSubmit)="onRegister()">
 
             <label for="name">Full Name</label>
-            <input type="text" id="name" name="name"
+            <input type="text"
+                   id="name"
+                   name="name"
+                   [(ngModel)]="name"
                    placeholder="Enter your full name"
-                   autocomplete="name" required>
+                   autocomplete="name"
+                   required>
 
             <label for="email">Email Address</label>
-            <input type="email" id="email" name="email"
+            <input type="email"
+                   id="email"
+                   name="email"
+                   [(ngModel)]="email"
                    placeholder="Enter your email"
-                   autocomplete="email" required>
+                   autocomplete="email"
+                   required>
 
             <label for="password">Password</label>
-            <input type="password" id="password" name="password"
+            <input type="password"
+                   id="password"
+                   name="password"
+                   [(ngModel)]="password"
                    placeholder="Create a password"
                    autocomplete="new-password"
-                   minlength="8" required>
+                   minlength="8"
+                   required>
 
             <label for="confirmPassword">Confirm Password</label>
-            <input type="password" id="confirmPassword"
+            <input type="password"
+                   id="confirmPassword"
                    name="confirmPassword"
+                   [(ngModel)]="confirmPassword"
                    placeholder="Confirm your password"
-                   autocomplete="new-password" required>
+                   autocomplete="new-password"
+                   required>
 
-            <button type="submit" class="btn">
-                Create Account
+            <button type="submit"
+                    class="btn"
+                    [disabled]="isLoading">
+                {{ isLoading ? 'Creating account...' : 'Register' }}
             </button>
 
         </form>
 
-        <!-- Link for existing users -->
         <p class="auth-link">
             Already have an account?
             <a routerLink="/login">Login</a>

@@ -84,3 +84,19 @@
         padding: 25px;
     }
 }
+
+/* Registration error message */
+.error-message {
+    color: #b91c1c;
+    background-color: #fef2f2;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Disable the button during registration */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
