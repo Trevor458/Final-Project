@@ -1,0 +1,84 @@
+
+<main class="page">
+
+    <h1>Edit Task</h1>
+    <p>Update your task information and manage your deadlines.</p>
+
+    @if (errorMessage()) {
+        <p class="error-message">{{ errorMessage() }}</p>
+    }
+
+    @if (isLoading()) {
+
+        <p>Loading task information...</p>
+
+    } @else if (taskLoaded()) {
+
+        <!-- Form for updating an existing task -->                        
+        <form class="task-form" (ngSubmit)="onUpdateTask()">
+
+            <label for="title">Task title *</label>
+            <input type="text" id="title" name="title"
+                   [(ngModel)]="task.title"
+                   maxlength="100" required>
+
+            <label for="course">Course</label>
+            <input type="text" id="course" name="course"
+                   [(ngModel)]="task.course"
+                   maxlength="50">
+
+            <label for="description">Notes</label>
+            <textarea id="description" name="description"
+                      [(ngModel)]="task.description"
+                      rows="4" maxlength="500"></textarea>
+
+            <div class="form-row">
+
+                <div>
+                    <label for="dueDate">Due date *</label>
+                    <input type="date" id="dueDate"
+                           name="dueDate"
+                           [(ngModel)]="task.dueDate"
+                           required>
+                </div>
+
+                <div>
+                    <label for="priority">Priority</label>
+                    <select id="priority" name="priority"
+                            [(ngModel)]="task.priority">
+
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn"
+                        [disabled]="isSaving()">
+
+                    {{ isSaving() ? 'Saving...' : 'Save Changes' }}
+
+                </button>
+
+                <a routerLink="/tasks" class="secondary-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    } @else {
+
+        <a routerLink="/tasks" class="secondary-btn">
+            Return to My Tasks
+        </a>
+
+    }
+
+</main>

@@ -1,0 +1,147 @@
+
+<main class="tasks-page">
+
+    <!-- Dashboard heading -->
+    <div class="page-heading">
+        <div>
+            <h1>My Tasks</h1>
+            <p>Manage your schoolwork and track your progress.</p>
+        </div>
+
+        <a routerLink="/add" class="btn">+ Add Task</a>
+    </div>
+
+    <!-- Task summary cards -->
+    <section class="task-summary">
+
+        <div class="summary-card">
+            <h3>Total Tasks</h3>
+            <strong>{{ tasks().length }}</strong>
+        </div>
+
+        <div class="summary-card">
+            <h3>Pending Tasks</h3>
+            <strong>{{ pendingCount }}</strong>
+        </div>
+
+        <div class="summary-card">
+            <h3>Completed Tasks</h3>
+            <strong>{{ completedCount }}</strong>
+        </div>
+
+    </section>
+
+    <!-- Saved tasks -->
+    <section class="task-container">
+
+        <h2>Your Tasks</h2>
+
+        @if (errorMessage()) {
+            <p class="error-message">{{ errorMessage() }}</p>
+        }
+
+        @if (isLoading()) {
+
+            <div class="empty-state">
+                <p>Loading your tasks...</p>
+            </div>
+
+        } @else if (tasks().length === 0 && !errorMessage()) {
+
+            <div class="empty-state">
+                <h3>No tasks yet</h3>
+                <p>Add your first task to get started.</p>
+                <a routerLink="/add" class="btn">Add a Task</a>
+            </div>
+
+        } @else if (tasks().length > 0) {
+
+            <div class="table-wrapper">
+
+                <table class="task-table">
+
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Course</th>
+                            <th>Due Date</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @for (task of tasks(); track task._id) {
+
+                            <tr>
+
+                                <td>
+                                    <strong>{{ task.title }}</strong>
+
+                                    @if (task.description) {
+                                        <p class="task-notes">
+                                            {{ task.description }}
+                                        </p>
+                                    }
+                                </td>
+
+                                <td>{{ task.course || '—' }}</td>
+
+                                <td>{{ task.dueDisplay }}</td>
+
+                                <td>
+                                    <span class="priority"
+                                          [class]="task.priority">
+                                        {{ task.priority }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="task-status"
+                                          [class]="task.status">
+                                        {{ task.statusLabel }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="task-actions">
+
+                                        <a [routerLink]="['/edit', task._id]"
+                                           class="edit-btn">
+                                            Edit
+                                        </a>
+
+                                        <button type="button"
+                                                class="complete-btn"
+                                                [disabled]="isUpdating()"
+                                                (click)="toggleComplete(task._id)">
+                                            {{ task.completed ? 'Undo' : 'Complete' }}
+                                        </button>
+
+                                        <button type="button"
+                                                class="delete-btn"
+                                                [disabled]="isUpdating()"
+                                                (click)="deleteTask(task._id)">
+                                            Delete
+                                        </button>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        }
+
+    </section>
+
+</main>

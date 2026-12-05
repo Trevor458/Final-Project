@@ -45,8 +45,11 @@ app.use(setUser);
 var indexRouter = require("./routes/index");
 var usersRouter = require("./routes/users");
 var authRouter = require("./routes/auth");
+// JSON API used by the Angular frontend
+var apiRouter = require("./routes/api");
 
 // Connect the routes
+app.use("/api", apiRouter);
 app.use("/", indexRouter);
 app.use("/users", usersRouter);
 app.use("/", authRouter);

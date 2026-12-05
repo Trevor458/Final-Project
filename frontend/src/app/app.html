@@ -1,0 +1,58 @@
+
+<!-- Main navigation bar -->
+<header>
+  <nav>
+    <a routerLink="/" class="logo">
+      <span class="logo-symbol">SF</span>
+      StudyFlow
+    </a>
+
+    <div class="nav-links">
+
+      <a routerLink="/" routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </a>
+
+      <a routerLink="/tasks" routerLinkActive="active">
+        My Tasks
+      </a>
+
+      <a routerLink="/add" routerLinkActive="active">
+        Add Task
+      </a>
+
+      <!-- Display authentication links based on login status -->
+      @if (authService.isLoggedIn()) {
+
+        <button type="button"
+                class="logout-btn"
+                (click)="logout()">
+          Logout
+        </button>
+
+      } @else {
+
+        <a routerLink="/login" routerLinkActive="active">
+          Login
+        </a>
+
+      }
+
+    </div>
+  </nav>
+
+  @if (logoutError) {
+    <p class="logout-error" role="alert">
+      {{ logoutError }}
+    </p>
+  }
+</header>
+
+<!-- Angular displays the selected page here -->
+<router-outlet></router-outlet>
+
+<!-- Shared website footer -->
+<footer>
+  <p>StudyFlow - Student Task Manager</p>
+</footer>
