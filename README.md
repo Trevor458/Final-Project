@@ -57,3 +57,17 @@ StudyFlow uses the following technologies:
 - EJS: Generates dynamic HTML pages.
 - Git: Tracks changes during development.
 - GitHub: Supports collaboration and version control.
+
+
+## Authentication and Deployment (Ilham, Role 2: Backend, Authentication, Deployment)
+
+- **Register:** `routes/auth.js` validates the form, hashes the password with `bcryptjs`, and saves the user in MongoDB Atlas using the model in `models/User.js`. Passwords are never stored as plain text.
+- **Login and logout:** the login route compares the password to the saved hash and starts a session with `express-session`. Sessions are stored in Atlas with `connect-mongo`, so logins survive server restarts. Logout destroys the session.
+- **Route protection:** `middleware/auth.js` has `ensureAuth`, which redirects visitors who are not logged in to `/login`. It is used on the task pages (list, add, edit, update, complete and delete). It also has `setUser`, which gives every EJS page the logged-in user's name.
+- **Navigation:** `views/partials/navbar.ejs` shows only a Login link when logged out and only a Logout link when logged in.
+- **Deployment:** the app runs on Render with the environment variables `MONGODB_URI` and `SESSION_SECRET`. The database is MongoDB Atlas.
+- **Live site:** https://studyflow-cgxg.onrender.com
+
+### Code sources
+
+The authentication code (`models/User.js`, `middleware/auth.js`, `routes/auth.js`, the login and register views and the navbar change) was written with help from different sources such as chatgpt, gemini and claude using the standard usage patterns from the documentation of these packages: `bcryptjs`, `express-session`, `connect-mongo` and `mongoose` (all on npmjs.com). I tested all of it and can explain how each part works.
